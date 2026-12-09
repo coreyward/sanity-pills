@@ -5,14 +5,11 @@
   "author": "Corey Ward <corey@hey.com>",
   "license": "MPL-2.0",
   "repository": "https://github.com/coreyward/sanity-pills",
+  "type": "module",
   "main": "dist/index.js",
-  "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
   "exports": {
-    ".": {
-      "import": "./dist/index.mjs",
-      "require": "./dist/index.js"
-    }
+    ".": "./dist/index.js"
   },
   "files": [
     "/dist"
@@ -22,12 +19,19 @@
     "slugify": "^1.4.6"
   },
   "peerDependencies": {
-    "@sanity/types": "^5.10.0"
+    "@sanity/types": "^5.10.0 || ^6.27.0 || ^7.0.0",
+    "sanity": "^5.10.0 || ^6.27.0 || ^7.0.0"
+  },
+  "peerDependenciesMeta": {
+    "sanity": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@eslint/js": "^9.39.2",
-    "@sanity/types": "^5.10.0",
+    "@sanity/types": "^7.0.0",
     "@size-limit/preset-small-lib": "^12.0.0",
+    "@types/react": "^19.1.12",
     "eslint": "^9.39.2",
     "eslint-import-resolver-typescript": "^4.4.3",
     "eslint-plugin-import-x": "^4.15.2",
@@ -52,16 +56,12 @@
   },
   "size-limit": [
     {
-      "path": "dist/index.mjs",
-      "limit": "10 KB"
-    },
-    {
       "path": "dist/index.js",
-      "limit": "15 KB"
+      "limit": "10 KB"
     }
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12"
   },
   "packageManager": "pnpm@10.10.0",
   "pnpm": {
